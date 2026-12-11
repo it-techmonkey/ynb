@@ -2,22 +2,22 @@
 
 /*
  * Your Next Blinds — design tokens.
- * Quiet, neutral palette: white and soft stone surfaces, deep ink for dark
- * sections, the brand green for every action. A pale mint is the only accent
- * on dark backgrounds; gold is reserved for review stars.
+ * "Calm night": warm stone surfaces for day, a deep green-black for night
+ * sections, the brand green for every action. Pale mint is the accent on dark
+ * backgrounds; gold is reserved for review stars.
  */
 :root {
   --background: #ffffff;
   --foreground: #121a17;
-  --ink: #0d1714;
-  --ink-2: #16231f;
+  --ink: #0b1512;
+  --ink-2: #14211d;
   --primary: #00473c;
   --primary-dark: #00332b;
-  --primary-soft: #e7f0ed;
-  --linen: #f5f4f0;
-  --sand: #e8e6e0;
-  --line: #e6e4df;
-  --muted: #5b6360;
+  --primary-soft: #e6efeb;
+  --linen: #f5f3ee;
+  --sand: #e9e5dc;
+  --line: #e7e3dc;
+  --muted: #59625e;
   --mint: #a8d5c8;
   --star: #e0a336;
 }
@@ -98,7 +98,62 @@ p {
   }
   .heading-display em {
     font-style: normal;
+    color: var(--primary);
   }
+
+  /* Small uppercase label above section headings. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.8;
+  }
+
+  /* Raised card surface used across sections. */
+  .card {
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow:
+      0 0 0 1px rgb(18 26 23 / 0.06),
+      0 1px 2px rgb(18 26 23 / 0.04),
+      0 12px 32px -16px rgb(18 26 23 / 0.12);
+  }
+}
+
+/* Soft night glow behind dark sections. */
+.night-glow {
+  background:
+    radial-gradient(60% 70% at 85% 0%, rgb(0 71 60 / 0.55), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgb(0 71 60 / 0.35), transparent 70%),
+    var(--ink);
+}
+
+/* Warm daylight wash behind the hero. */
+.day-glow {
+  background:
+    radial-gradient(55% 65% at 80% 35%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(40% 50% at 0% 0%, rgb(230 239 235 / 0.9), transparent 70%),
+    var(--linen);
+}
+
+/* Product images slowly zoom on hover inside an overflow-hidden frame. */
+.zoom-on-hover img {
+  transition: transform 0.9s var(--ease-out-soft);
+}
+.zoom-on-hover:hover img {
+  transform: scale(1.04);
 }
 
 a:focus-visible,
@@ -156,6 +211,23 @@ html[data-reveal-ready] [data-reveal='fade']:not([data-in]) {
 }
 html[data-reveal-ready] [data-reveal='zoom']:not([data-in]) {
   transform: scale(0.985);
+}
+
+/* Hover lift for cards. Declared after [data-reveal] so it also carries the
+   reveal fade when a card is revealed on scroll. */
+.card-hover {
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.45s var(--ease-out-soft),
+    box-shadow 0.45s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgb(18 26 23 / 0.07),
+    0 2px 4px rgb(18 26 23 / 0.04),
+    0 24px 48px -20px rgb(18 26 23 / 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {

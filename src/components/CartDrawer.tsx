@@ -24,8 +24,8 @@ export default function CartDrawer() {
         onClick={() => setOpen(false)}
       />
       <aside
-        className={`absolute right-0 top-0 h-full w-full max-w-[440px] bg-white shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-          open ? 'translate-x-0' : 'translate-x-full'
+        className={`absolute right-0 top-0 h-full w-full max-w-[440px] bg-white flex flex-col transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+          open ? 'translate-x-0 visible shadow-2xl' : 'translate-x-full invisible'
         }`}
         role="dialog"
         aria-modal="true"

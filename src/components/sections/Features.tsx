@@ -37,7 +37,7 @@ export default function Features({ ctaHref = '/shop' }: { ctaHref?: string }) {
         <div className="mt-12 grid gap-10 md:gap-6 md:grid-cols-2">
           {PHOTOS.map((p, i) => (
             <Reveal key={p.src} as="figure" delay={i * 100}>
-              <div className="relative aspect-4/3 rounded-lg overflow-hidden bg-linen">
+              <div className="zoom-on-hover relative aspect-4/3 rounded-2xl overflow-hidden bg-linen">
                 <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={p.className} />
               </div>
               <figcaption className="mt-4">
@@ -51,7 +51,9 @@ export default function Features({ ctaHref = '/shop' }: { ctaHref?: string }) {
         <ul className="mt-12 md:mt-16 grid grid-cols-2 gap-x-5 md:gap-x-10 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
             <Reveal as="li" key={f.title} delay={(i % 3) * 80} className="border-t border-line py-5 md:py-7">
-              <Icon name={f.icon} className="w-6 h-6 text-primary" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <Icon name={f.icon} className="w-5.5 h-5.5" />
+              </span>
               <h3 className="mt-3 md:mt-4 text-[15px] md:text-base font-semibold leading-snug">{f.title}</h3>
               <p className="mt-1.5 text-[13px] md:text-[15px] leading-relaxed text-muted">{f.body}</p>
             </Reveal>

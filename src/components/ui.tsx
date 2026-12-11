@@ -139,7 +139,7 @@ export function SectionHeading({
 }
 
 const BUTTON_STYLES = {
-  primary: 'bg-primary text-white hover:bg-primary-dark',
+  primary: 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(0_71_60/0.6)] hover:bg-primary-dark',
   outline: 'border border-foreground/20 text-foreground bg-white hover:border-foreground/50 hover:bg-linen',
   dark: 'bg-ink text-white hover:bg-ink-2',
   light: 'bg-white text-ink hover:bg-linen',
@@ -149,7 +149,7 @@ const BUTTON_STYLES = {
 export type ButtonVariant = keyof typeof BUTTON_STYLES;
 
 export const buttonClass = (variant: ButtonVariant = 'primary', className = '') =>
-  `group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold transition-colors duration-200 ${BUTTON_STYLES[variant]} ${className}`;
+  `group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.98] ${BUTTON_STYLES[variant]} ${className}`;
 
 export function ButtonLink({
   href,
@@ -167,7 +167,7 @@ export function ButtonLink({
   return (
     <Link href={href} className={buttonClass(variant, className)}>
       {children}
-      {arrow && <Icon name="arrow" className="w-4 h-4" />}
+      {arrow && <Icon name="arrow" className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />}
     </Link>
   );
 }
