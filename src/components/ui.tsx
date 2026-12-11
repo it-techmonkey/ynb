@@ -118,6 +118,7 @@ export function Reveal({
 export function SectionHeading({
   title,
   sub,
+  eyebrow,
   center = false,
   light = false,
   className = '',
@@ -125,6 +126,7 @@ export function SectionHeading({
 }: {
   title: ReactNode;
   sub?: ReactNode;
+  eyebrow?: ReactNode;
   center?: boolean;
   light?: boolean;
   className?: string;
@@ -132,6 +134,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={`${center ? 'mx-auto text-center max-w-2xl flex flex-col items-center' : 'max-w-xl'} ${className}`}>
+      {eyebrow && <p className={`eyebrow mb-4 ${light ? 'text-mint' : ''}`}>{eyebrow}</p>}
       <H className={`heading-display text-[28px] md:text-[34px] lg:text-[40px] ${light ? 'text-white' : 'text-foreground'}`}>{title}</H>
       {sub && <p className={`mt-4 text-base md:text-[17px] leading-relaxed max-w-xl ${light ? 'text-white/65' : 'text-muted'}`}>{sub}</p>}
     </Reveal>
