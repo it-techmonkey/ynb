@@ -46,7 +46,7 @@ function DimLine({ x1, y1, x2, y2, label }: { x1: number; y1: number; x2: number
 function MeasurePhoto({ kind }: { kind: 'width' | 'height' | 'depth' }) {
   if (kind === 'depth') {
     return (
-      <div className="relative aspect-5/4 rounded-md overflow-hidden bg-linen">
+      <div className="relative aspect-5/4 rounded-xl overflow-hidden bg-linen">
         <Image src="/img/measure/depth.webp" alt="A blind frame sitting inside a window recess" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
         <span className="absolute left-3 bottom-3 rounded bg-white/95 px-2.5 py-1 text-xs font-semibold text-primary shadow-sm">Min. depth 1.5–2 in</span>
       </div>
@@ -66,7 +66,7 @@ function MeasurePhoto({ kind }: { kind: 'width' | 'height' | 'depth' }) {
           { x: 360, label: 'Right' },
         ].map((l) => <DimLine key={l.label} x1={l.x} y1={o.top} x2={l.x} y2={o.bottom} label={l.label} />);
   return (
-    <div className="relative aspect-5/4 rounded-md overflow-hidden bg-linen">
+    <div className="relative aspect-5/4 rounded-xl overflow-hidden bg-linen">
       <Image
         src="/img/measure/window.webp"
         alt={kind === 'width' ? 'Window showing where to measure the inside width' : 'Window showing where to measure the inside height'}
@@ -100,7 +100,7 @@ export function MeasureSteps({ full = false }: { full?: boolean }) {
 
         <ol className="mt-14 grid gap-5 md:grid-cols-3">
           {MEASURE_STEPS.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 90} className="rounded-2xl bg-white p-6 md:p-7">
+            <Reveal as="li" key={s.title} delay={i * 90} className="soft-shadow rounded-2xl bg-white p-6 md:p-7">
               <MeasurePhoto kind={KINDS[i]} />
               <p className="mt-6 text-sm font-medium text-muted">Step {i + 1}</p>
               <h3 className="mt-1 text-lg font-semibold tracking-tight">{s.title}</h3>
@@ -111,7 +111,7 @@ export function MeasureSteps({ full = false }: { full?: boolean }) {
 
         <div className={`mt-5 grid gap-5 ${full ? 'lg:grid-cols-2' : ''}`}>
           {full && (
-            <Reveal className="rounded-lg bg-white p-7 md:p-9">
+            <Reveal className="soft-shadow rounded-2xl bg-white p-7 md:p-9">
               <h3 className="font-semibold">Before you measure</h3>
               <ul className="mt-5 space-y-3">
                 {MEASURE_REQUIREMENTS.map((r) => (
@@ -124,7 +124,7 @@ export function MeasureSteps({ full = false }: { full?: boolean }) {
           )}
 
           {full ? (
-            <Reveal delay={80} className="rounded-lg bg-white p-7 md:p-9">
+            <Reveal delay={80} className="soft-shadow rounded-2xl bg-white p-7 md:p-9">
               <h3 className="font-semibold">Measuring tips</h3>
               <ul className="mt-5 space-y-3">
                 {MEASURE_TIPS.map((r) => (

@@ -53,7 +53,7 @@ export default function Header() {
       <PromoBar />
       <header
         className={`sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 border-b ${
-          scrolled || menu ? 'bg-white border-line' : 'bg-white border-transparent'
+          menu ? 'bg-white border-line' : scrolled ? 'bg-white/90 backdrop-blur-lg border-line shadow-[0_8px_24px_-20px_rgb(18_26_23/0.4)]' : 'bg-white border-transparent'
         }`}
       >
         <div className="site-container h-16 md:h-[72px] flex items-center justify-between gap-6">
